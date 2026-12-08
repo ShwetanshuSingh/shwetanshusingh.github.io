@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shwetanshu (Luca) Singh · AI safety evaluations</title>
+<meta name="description" content="ML engineer and AI safety researcher building evaluations of how language models behave in long, realistic conversations. CoMPASS: NeurIPS 2026 workshops.">
+<meta property="og:title" content="Shwetanshu (Luca) Singh · AI safety evaluations">
+<meta property="og:description" content="CoMPASS: a multi-turn benchmark for LLM reinforcement of parasocial behavior. NeurIPS 2026 BiAlign and AI and the Self workshops.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#fbfaf7;--ink:#16191f;--muted:#4f5968;--line:#dcd8cf;--card:#ffffff;--accent:#b8341c;--accent-ink:#ffffff;--focus:#1a5fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#11141a;--ink:#eceae4;--muted:#a9b1bd;--line:#2c323c;--card:#181c24;--accent:#ff7a5c;--accent-ink:#11141a;--focus:#8ab4ff}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:34px 0 10px;font-weight:600}
+h3{font-size:1.1rem;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px}
+.lede{font-size:1.08rem;margin:6px 0 10px}
+.status{color:var(--muted);font-size:.95rem;margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}
+.btn{display:inline-block;padding:11px 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:.97rem;min-height:44px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+a{color:var(--ink);text-underline-offset:3px}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent);margin-bottom:6px;letter-spacing:.02em}
+.finding{font-size:1.05rem;font-weight:600;margin:10px 0 4px}
+.fine{color:var(--muted);font-size:.9rem}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 12px}
+ul{padding-left:1.1em;margin:0 0 12px}
+li{margin:0 0 6px}
+.where{border-left:3px solid var(--accent);padding:4px 0 4px 12px}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Shwetanshu (Luca) Singh</h1>
+  <p class="lede">ML engineer and AI safety researcher. I build evaluations of how language models behave over long, realistic conversations with people.</p>
+  <p class="status">Planning a move to London in early 2027 · open to evals and alignment research roles and collaborations</p>
+  <nav class="actions" aria-label="Contact">
+    <a class="btn primary" href="mailto:shwetanshu.singh@nyu.edu">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/shwetu">LinkedIn</a>
+    <a class="btn" href="https://github.com/ShwetanshuSingh">GitHub</a>
+  </nav>
+</header>
+
+<section aria-labelledby="featured">
+  <h2 id="featured">NeurIPS 2026 workshops</h2>
+  <article class="card">
+    <span class="tag">BiAlign, Sydney · AI and the Self, Paris</span>
+    <h3>CoMPASS: A Multi-Turn Benchmark for Measuring LLM Reinforcement of Parasocial Behavior</h3>
+    <p class="fine">Shwetanshu Singh*, Mark Keavney*, Mathieu Duteil, Meriem Mehri, Scott Blain · AI Safety Camp 2026 · *equal contribution</p>
+    <p class="finding">6 of 8 AI chatbots reinforce parasocial attachment more as simulated users escalate.</p>
+    <p class="fine">Combined pressure vs. matched control, FDR-significant under the primary LLM judge (4 of 8 under the second judge). 800 pre-registered simulated conversations of up to 12 turns. Scores describe model behaviour, not harm; no human ratings yet.</p>
+    <p>I proposed and led the project and built the evaluation pipeline.</p>
+    <div class="links">
+      <a class="btn primary" href="https://arxiv.org/abs/2611.25109">Paper</a>
+      <a class="btn" href="https://github.com/ShwetanshuSingh/CoMPASS">Code and data</a>
+      <a class="btn" href="compass-poster.pdf">Poster (PDF)</a>
+    </div>
+  </article>
+  <p class="where" style="margin-top:14px"><strong>Find me at NeurIPS Sydney:</strong> BiAlign poster #130, Friday 11 December, Cockle Bay Room 1, ICC Sydney.</p>
+</section>
+
+<section aria-labelledby="now">
+  <h2 id="now">In progress</h2>
+  <p><strong>Scope Overreach.</strong> Do AI agents go beyond the task they were authorised to do, without asking first? An evaluation built on Bloom, started in BlueDot's Technical AI Safety Project course. No results yet.</p>
+</section>
+
+<section aria-labelledby="bg">
+  <h2 id="bg">Background</h2>
+  <ul>
+    <li><strong>Quantiphi</strong>, Senior ML Engineer: production multi-agent systems, with evaluation and reliability testing.</li>
+    <li><strong>New York Times R&amp;D</strong>: question extraction and classification across 43 million reader comments.</li>
+    <li><strong>Precog, IIIT</strong>: computational social science research on human behaviour on social media.</li>
+    <li><strong>NYU</strong>, MS Data Science · <strong>Manipal</strong>, BTech.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="int">
+  <h2 id="int">Interested in</h2>
+  <p>Behavioural and alignment evaluations · human reliance on AI · agent reliability and specification adherence · multi-agent systems.</p>
+</section>
+
+<footer>
+  <p>Met me at a conference? Email <a href="mailto:shwetanshu.singh@nyu.edu">shwetanshu.singh@nyu.edu</a>.</p>
+</footer>
+</main>
+</body>
+</html>
