@@ -47,11 +47,11 @@ p{margin:0 0 .8em}
 .contact a:hover{text-decoration:underline}
 
 /* figure 1 */
-.fig{margin:0;font-family:var(--ui);align-self:end}
+.fig{margin:0;font-family:var(--ui);align-self:end;--lab:8.4rem;--val:2.6rem}
 .fig-title{font:600 .95rem/1.35 var(--ui);margin:0 0 4px}
 .fig-sub{font:400 .85rem/1.4 var(--ui);color:var(--graphite);margin:0 0 14px}
 .dots{list-style:none;margin:0;padding:0}
-.dots li{display:grid;grid-template-columns:8.6em 1fr 2.4em;align-items:center;gap:12px;height:30px;font-size:.88rem}
+.dots li{display:grid;grid-template-columns:var(--lab) 1fr var(--val);align-items:center;gap:12px;height:30px;font-size:.88rem}
 .dots .m{white-space:nowrap}
 .dots .track{position:relative;height:30px}
 .dots .track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--rule)}
@@ -61,7 +61,7 @@ p{margin:0 0 .8em}
 .dots li:nth-child(2) .stem{animation-delay:.05s}.dots li:nth-child(3) .stem{animation-delay:.1s}.dots li:nth-child(4) .stem{animation-delay:.15s}
 .dots li:nth-child(5) .stem{animation-delay:.2s}.dots li:nth-child(6) .stem{animation-delay:.25s}.dots li:nth-child(7) .stem{animation-delay:.3s}.dots li:nth-child(8) .stem{animation-delay:.35s}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.axis{display:grid;grid-template-columns:8.6em 1fr 2.4em;gap:12px;margin-top:4px}
+.axis{display:grid;grid-template-columns:var(--lab) 1fr var(--val);gap:12px;margin-top:4px}
 .axis .ticks{position:relative;height:20px;border-top:1px solid var(--ink);font-size:.75rem;color:var(--graphite);font-variant-numeric:tabular-nums}
 .axis .ticks span{position:absolute;top:4px;transform:translateX(-50%)}
 .axis .ticks span:first-child{transform:none}.axis .ticks span:last-child{transform:translateX(-100%)}
@@ -116,7 +116,8 @@ footer{border-top:1px solid var(--rule);margin-top:10px;padding:30px 0 48px;font
 }
 @media (max-width:420px){
   .jobs li,.pubs li,.steps li{grid-template-columns:1fr;gap:2px}
-  .dots li,.axis{grid-template-columns:7.6em 1fr 2.2em;gap:8px}
+  .fig{--lab:7.4rem;--val:2.3rem}
+  .dots li,.axis{gap:8px}
   .dots li{font-size:.82rem}
 }
 @media (prefers-reduced-motion:reduce){.dots .stem{animation:none}}
