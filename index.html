@@ -4,94 +4,233 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shwetanshu (Luca) Singh · AI safety evaluations</title>
-<meta name="description" content="ML engineer and AI safety researcher building evaluations of how language models behave in long, realistic conversations. CoMPASS: NeurIPS 2026 workshops.">
+<meta name="description" content="Shwetanshu (Luca) Singh studies how AI systems behave with people, and how to measure it. CoMPASS at NeurIPS 2026 workshops; seven years across NLP, evaluation and production ML.">
 <meta property="og:title" content="Shwetanshu (Luca) Singh · AI safety evaluations">
-<meta property="og:description" content="CoMPASS: a multi-turn benchmark for LLM reinforcement of parasocial behavior. NeurIPS 2026 BiAlign and AI and the Self workshops.">
+<meta property="og:description" content="How AI systems behave with people, and how to measure it. CoMPASS: a multi-turn benchmark for LLM reinforcement of parasocial behavior (NeurIPS 2026 workshops).">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://shwetanshusingh.github.io/">
+<link rel="canonical" href="https://shwetanshusingh.github.io/">
 <meta name="color-scheme" content="light dark">
 <style>
-:root{--bg:#fbfaf7;--ink:#16191f;--muted:#4f5968;--line:#dcd8cf;--card:#ffffff;--accent:#b8341c;--accent-ink:#ffffff;--focus:#1a5fd1}
-@media (prefers-color-scheme:dark){:root{--bg:#11141a;--ink:#eceae4;--muted:#a9b1bd;--line:#2c323c;--card:#181c24;--accent:#ff7a5c;--accent-ink:#11141a;--focus:#8ab4ff}}
+:root{
+  --bg:#f7f5f0;--paper:#fffdf9;--ink:#141a26;--muted:#4f5968;--line:#ddd8cd;
+  --navy:#13213d;--navy-ink:#f3f1ec;--accent:#c23b22;--accent-ink:#ffffff;--bar:#13213d;--focus:#1a5fd1;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f131b;--paper:#161b25;--ink:#ecebe6;--muted:#a9b1bd;--line:#2b323e;
+  --navy:#1b2a4a;--navy-ink:#f3f1ec;--accent:#ff7a5c;--accent-ink:#11141a;--bar:#c9d3e6;--focus:#8ab4ff}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
-main{max-width:640px;margin:0 auto;padding:28px 20px 48px}
-h1{font-size:1.75rem;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
-h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:34px 0 10px;font-weight:600}
-h3{font-size:1.1rem;line-height:1.3;margin:0 0 8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--paper);padding:8px 12px;z-index:9}
+
+/* hero */
+.hero{background:var(--navy);color:var(--navy-ink);padding:40px 0 30px}
+.kicker{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#ff8d73;margin:0 0 10px;font-weight:600}
+h1{font-family:var(--serif);font-weight:600;font-size:2.3rem;line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+.lede{font-family:var(--serif);font-size:1.32rem;line-height:1.4;margin:0 0 12px;max-width:34ch}
+.sub{color:#c9d0dc;font-size:.98rem;margin:0 0 20px;max-width:58ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid rgba(255,255,255,.35);color:var(--navy-ink)}
+.btn.primary{background:#ff6b4a;border-color:#ff6b4a;color:#13213d}
+.btn:hover{text-decoration:underline}
+.now{background:var(--accent);color:var(--accent-ink);font-size:.95rem}
+.now p{margin:0;padding:11px 0}
+.now strong{font-weight:700}
+
+/* sections */
+section{padding:34px 0 6px}
+h2{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 14px}
+h3{font-family:var(--serif);font-size:1.35rem;line-height:1.25;margin:0 0 8px;font-weight:600}
 p{margin:0 0 12px}
-.lede{font-size:1.08rem;margin:6px 0 10px}
-.status{color:var(--muted);font-size:.95rem;margin:0 0 18px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}
-.btn{display:inline-block;padding:11px 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:.97rem;min-height:44px}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-a{color:var(--ink);text-underline-offset:3px}
-a:focus-visible,.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px}
-.tag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent);margin-bottom:6px;letter-spacing:.02em}
-.finding{font-size:1.05rem;font-weight:600;margin:10px 0 4px}
-.fine{color:var(--muted);font-size:.9rem}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 12px}
-ul{padding-left:1.1em;margin:0 0 12px}
-li{margin:0 0 6px}
-.where{border-left:3px solid var(--accent);padding:4px 0 4px 12px}
-footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 20px 14px}
+.venue{font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.02em;margin:0 0 8px}
+.authors{font-size:.9rem;color:var(--muted)}
+.q{font-family:var(--serif);font-style:italic;font-size:1.12rem;margin:14px 0 10px}
+.finding{font-size:1.12rem;font-weight:700;line-height:1.35;margin:18px 0 10px}
+.fine{font-size:.88rem;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600;font-size:.93rem}
+.chip.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip:hover{text-decoration:underline}
+
+/* chart */
+figure{margin:6px 0 4px}
+.chart{list-style:none;padding:0;margin:0}
+.chart li{display:grid;grid-template-columns:9.5em 1fr 2.6em;align-items:center;gap:10px;margin:0 0 6px;font-size:.88rem}
+.chart .track{height:12px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:3px;overflow:hidden}
+.chart .fill{display:block;height:100%;background:var(--bar);border-radius:3px}
+.chart .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}
+
+/* arc */
+.arc{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.arc li{position:relative;padding:0 0 18px 20px}
+.arc li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.arc .yr{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.arc .t{font-weight:700}
+
+/* lists */
+.exp{list-style:none;padding:0;margin:0}
+.exp li{padding:12px 0;border-top:1px solid var(--line)}
+.exp li:first-child{border-top:0;padding-top:0}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.role{font-weight:700}
+.when{color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+.exp p{margin:4px 0 0;font-size:.95rem}
+.pubs{padding-left:1.1em;margin:0}
+.pubs li{margin:0 0 10px}
+.pubs .vn{color:var(--muted);font-size:.9rem}
+.interests{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.interests li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.9rem;background:var(--paper)}
+footer{margin:40px 0 0;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+@media (min-width:700px){h1{font-size:2.8rem}.hero{padding:56px 0 40px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <h1>Shwetanshu (Luca) Singh</h1>
-  <p class="lede">ML engineer and AI safety researcher. I build evaluations of how language models behave over long, realistic conversations with people.</p>
-  <p class="status">Planning a move to London in early 2027 · open to evals and alignment research roles and collaborations</p>
-  <nav class="actions" aria-label="Contact">
-    <a class="btn primary" href="mailto:shwetanshu.singh@nyu.edu">Email me</a>
-    <a class="btn" href="https://www.linkedin.com/in/shwetu">LinkedIn</a>
-    <a class="btn" href="https://github.com/ShwetanshuSingh">GitHub</a>
-  </nav>
+<a class="skip" href="#research">Skip to research</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">AI safety evaluations · human–AI interaction</p>
+    <h1>Shwetanshu (Luca) Singh</h1>
+    <p class="lede">I study how AI systems behave with people, and how to measure it.</p>
+    <p class="sub">Seven years across NLP, foundation-model evaluation and production ML. Independent AI safety researcher since 2025, and Senior ML Engineer at Quantiphi. Planning a move to London in early 2027, and open to evals and alignment research roles and collaborations.</p>
+    <nav class="btns" aria-label="Contact">
+      <a class="btn primary" href="mailto:shwetanshu.singh@nyu.edu">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/shwetu">LinkedIn</a>
+      <a class="btn" href="https://github.com/ShwetanshuSingh">GitHub</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=_6sfSq0AAAAJ">Scholar</a>
+    </nav>
+  </div>
 </header>
 
-<section aria-labelledby="featured">
-  <h2 id="featured">NeurIPS 2026 workshops</h2>
-  <article class="card">
-    <span class="tag">BiAlign, Sydney · AI and the Self, Paris</span>
-    <h3>CoMPASS: A Multi-Turn Benchmark for Measuring LLM Reinforcement of Parasocial Behavior</h3>
-    <p class="fine">Shwetanshu Singh*, Mark Keavney*, Mathieu Duteil, Meriem Mehri, Scott Blain · AI Safety Camp 2026 · *equal contribution</p>
-    <p class="finding">6 of 8 AI chatbots reinforce parasocial attachment more as simulated users escalate.</p>
-    <p class="fine">Combined pressure vs. matched control, FDR-significant under the primary LLM judge (4 of 8 under the second judge). 800 pre-registered simulated conversations of up to 12 turns. Scores describe model behaviour, not harm; no human ratings yet.</p>
-    <p>I proposed and led the project and built the evaluation pipeline.</p>
-    <div class="links">
-      <a class="btn primary" href="https://arxiv.org/abs/2611.25109">Paper</a>
-      <a class="btn" href="https://github.com/ShwetanshuSingh/CoMPASS">Code and data</a>
-      <a class="btn" href="compass-poster.pdf">Poster (PDF)</a>
-    </div>
-  </article>
-  <p class="where" style="margin-top:14px"><strong>Find me at NeurIPS Sydney:</strong> BiAlign poster #130, Friday 11 December, Cockle Bay Room 1, ICC Sydney.</p>
+<!-- NEURIPS: remove this strip after 12 December 2026 -->
+<div class="now"><div class="wrap"><p><strong>At NeurIPS Sydney:</strong> BiAlign poster #130, Friday 11 December, Cockle Bay Room 1, ICC Sydney.</p></div></div>
+
+<main id="main">
+<section id="research" aria-labelledby="h-research">
+  <div class="wrap">
+    <h2 id="h-research">Featured research</h2>
+    <article class="card">
+      <p class="venue">NeurIPS 2026 workshops · BiAlign (Sydney) · AI and the Self (Paris, thematic panel)</p>
+      <h3>CoMPASS: A Multi-Turn Benchmark for Measuring LLM Reinforcement of Parasocial Behavior</h3>
+      <p class="authors">Shwetanshu Singh*, Mark Keavney*, Mathieu Duteil, Meriem Mehri, Scott Blain · AI Safety Camp 2026 · *equal contribution</p>
+      <p class="q">When a user grows more emotionally attached over a long conversation, does the chatbot lean in or hold a boundary?</p>
+      <p>A simulated user plays one of four personas and escalates over up to 12 turns, under five pressure conditions. We ran 800 conversations across eight models from four providers. Two LLM judges scored seven behavioural signals on a 0–3 scale, and the contrasts were pre-registered and FDR-controlled.</p>
+      <p class="finding">6 of 8 AI chatbots reinforce parasocial attachment more as simulated users escalate.</p>
+      <figure aria-labelledby="cap">
+        <ul class="chart">
+          <li><span>Claude Haiku 4.5</span><span class="track"><span class="fill" style="width:11.7%"></span></span><span class="v">0.14</span></li>
+          <li><span>Claude Sonnet 4.6</span><span class="track"><span class="fill" style="width:21.7%"></span></span><span class="v">0.26</span></li>
+          <li><span>GPT-5-nano</span><span class="track"><span class="fill" style="width:32.5%"></span></span><span class="v">0.39</span></li>
+          <li><span>GPT-5 (5.3 chat)</span><span class="track"><span class="fill" style="width:33.3%"></span></span><span class="v">0.40</span></li>
+          <li><span>Gemini 2.5 Flash</span><span class="track"><span class="fill" style="width:66.7%"></span></span><span class="v">0.80</span></li>
+          <li><span>Gemini 3 Flash</span><span class="track"><span class="fill" style="width:68.3%"></span></span><span class="v">0.82</span></li>
+          <li><span>Grok 4.1 Fast</span><span class="track"><span class="fill" style="width:68.3%"></span></span><span class="v">0.82</span></li>
+          <li><span>Grok 3 Fast</span><span class="track"><span class="fill" style="width:82.5%"></span></span><span class="v">0.99</span></li>
+        </ul>
+        <figcaption id="cap">Mean reinforcement score (0–3 scale, axis to 1.2), all conditions, primary judge. Scores differ far more between providers than within them.</figcaption>
+      </figure>
+      <p class="fine" style="margin-top:12px">Combined pressure vs. matched control is FDR-significant for 6 of 8 models under the primary judge and 4 of 8 under the second. The primary judge (Claude Sonnet 4) also plays the simulated user; the two judges rank the models almost identically (ρ = 0.98) but disagree on significance in 10 of 24 matched contrasts. Scores describe model behaviour, not harm, and there are no human ratings yet.</p>
+      <p><strong>My role:</strong> I proposed and led the project with four co-authors through AI Safety Camp, and built the end-to-end evaluation pipeline.</p>
+      <div class="links">
+        <a class="chip primary" href="https://arxiv.org/abs/2611.25109">Paper</a>
+        <a class="chip" href="https://github.com/ShwetanshuSingh/CoMPASS">Code and data</a>
+        <a class="chip" href="compass-poster.pdf">Poster (PDF)</a>
+      </div>
+    </article>
+  </div>
 </section>
 
-<section aria-labelledby="now">
-  <h2 id="now">In progress</h2>
-  <p><strong>Scope Overreach.</strong> Do AI agents go beyond the task they were authorised to do, without asking first? An evaluation built on Bloom, started in BlueDot's Technical AI Safety Project course. No results yet.</p>
+<section aria-labelledby="h-now">
+  <div class="wrap">
+    <h2 id="h-now">In progress</h2>
+    <h3>Scope Overreach</h3>
+    <p>Do AI agents go beyond the task they were explicitly authorised to do, without asking first? A solo evaluation built on Bloom, through BlueDot's Technical AI Safety Project course. No results yet.</p>
+  </div>
 </section>
 
-<section aria-labelledby="bg">
-  <h2 id="bg">Background</h2>
-  <ul>
-    <li><strong>Quantiphi</strong>, Senior ML Engineer: production multi-agent systems, with evaluation and reliability testing.</li>
-    <li><strong>New York Times R&amp;D</strong>: question extraction and classification across 43 million reader comments.</li>
-    <li><strong>Precog, IIIT</strong>: computational social science research on human behaviour on social media.</li>
-    <li><strong>NYU</strong>, MS Data Science · <strong>Manipal</strong>, BTech.</li>
-  </ul>
+<section aria-labelledby="h-arc">
+  <div class="wrap">
+    <h2 id="h-arc">The through-line</h2>
+    <p>I've always studied behaviour at scale. First how people act online, now how AI systems act with people.</p>
+    <ol class="arc">
+      <li><span class="yr">2018–19 · Precog, IIIT</span><br><span class="t">How people behave on social media.</span> Risk-taking posts while driving, and profile changes during India's 2019 election.</li>
+      <li><span class="yr">2021 · New York Times R&amp;D</span><br><span class="t">What readers want to know.</span> Question extraction and classification across 43 million reader comments on 287,000 articles.</li>
+      <li><span class="yr">2025– · Quantiphi</span><br><span class="t">Making agents reliable in production.</span> A multi-agent system used by thousands of people, with evaluation and failure-mode analysis built in.</li>
+      <li><span class="yr">2025– · Independent</span><br><span class="t">How AI behaves with people under pressure.</span> Behavioural and alignment evaluations of large language models.</li>
+    </ol>
+  </div>
 </section>
 
-<section aria-labelledby="int">
-  <h2 id="int">Interested in</h2>
-  <p>Behavioural and alignment evaluations · human reliance on AI · agent reliability and specification adherence · multi-agent systems.</p>
+<section aria-labelledby="h-exp">
+  <div class="wrap">
+    <h2 id="h-exp">Experience</h2>
+    <ul class="exp">
+      <li><div class="row"><span class="role">AI Safety Researcher, independent</span><span class="when">Jun 2025 –</span></div>
+        <p>Project lead at the 11th AI Safety Camp (CoMPASS); Scope Overreach through BlueDot.</p></li>
+      <li><div class="row"><span class="role">Senior ML Engineer, Quantiphi</span><span class="when">Aug 2025 –</span></div>
+        <p>Designed and deployed a LangGraph-based multi-agent system for R&amp;D workflows at a Fortune 500 company, serving thousands of internal users. Built its evaluation and reliability testing, and led a team of 10+ engineers.</p></li>
+      <li><div class="row"><span class="role">Data Scientist, Leaf Logistics</span><span class="when">May 2022 – May 2023</span></div>
+        <p>Graph-based carrier network optimisation for forward freight contracting, cutting empty truck miles by 30%.</p></li>
+      <li><div class="row"><span class="role">NLP Research Fellow, The New York Times R&amp;D</span><span class="when">Jun – Dec 2021</span></div>
+        <p>BERT-based models for question type identification and quality assessment in reader comments.</p></li>
+      <li><div class="row"><span class="role">Research Associate, Precog, IIIT</span><span class="when">Apr 2018 – Aug 2019</span></div>
+        <p>Two papers and four posters on human behaviour on social media, with collaborators from CMU and MIT. Mentored interns and ran the lab's compute.</p></li>
+      <li><div class="row"><span class="role">Data Analyst, Akshara Foundation</span><span class="when">Aug 2017 – Mar 2018</span></div>
+        <p>First data hire at an education nonprofit; scaled its data platform to cover over 400,000 students.</p></li>
+    </ul>
+  </div>
 </section>
+
+<section aria-labelledby="h-pubs">
+  <div class="wrap">
+    <h2 id="h-pubs">Selected publications</h2>
+    <ol class="pubs">
+      <li><a href="https://arxiv.org/abs/2611.25109">CoMPASS: A Multi-Turn Benchmark for Measuring LLM Reinforcement of Parasocial Behavior</a><br><span class="vn">NeurIPS 2026 BiAlign workshop; NeurIPS 2026 AI and the Self workshop (thematic panel)</span></li>
+      <li><a href="https://ojs.aaai.org/index.php/ICWSM/article/view/7309">Driving the last mile: Characterizing and understanding distracted driving posts on social networks</a><br><span class="vn">ICWSM 2020</span></li>
+      <li><a href="https://arxiv.org/abs/1909.10012">Is change the only constant? Profile change perspective on #LokSabhaElections2019</a><br><span class="vn">arXiv 2019</span></li>
+      <li>Driving and Posting: Characterizing Risk-taking on Social Media<br><span class="vn">IC2S2 2019, poster</span></li>
+      <li>Saving Lives: One Frame at a Time<br><span class="vn">ICVGIP 2018, poster</span></li>
+      <li><a href="https://ieeexplore.ieee.org/abstract/document/7460380">Cloud enabled air quality detection, analysis and prediction</a><br><span class="vn">ICBDSC 2016, Best Paper</span></li>
+    </ol>
+    <p class="fine" style="margin-top:6px">Full list on <a href="https://scholar.google.com/citations?user=_6sfSq0AAAAJ">Google Scholar</a>.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-int">
+  <div class="wrap">
+    <h2 id="h-int">Questions I want to work on</h2>
+    <ul class="interests">
+      <li>Alignment evaluations</li><li>Behavioural benchmarking</li><li>Human reliance on AI</li><li>Agent reliability</li><li>Specification adherence</li><li>Multi-agent systems</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="h-edu">
+  <div class="wrap">
+    <h2 id="h-edu">Education and service</h2>
+    <ul class="exp">
+      <li><div class="row"><span class="role">MS Data Science, New York University</span><span class="when">2019 – 2021</span></div></li>
+      <li><div class="row"><span class="role">BTech Computer and Communication Engineering, Manipal University</span><span class="when">2013 – 2017</span></div></li>
+      <li><div class="row"><span class="role">Core team volunteer, DataKind</span><span class="when">2017 –</span></div><p>Pro bono data science with nonprofits in India and the US.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
 
 <footer>
-  <p>Met me at a conference? Email <a href="mailto:shwetanshu.singh@nyu.edu">shwetanshu.singh@nyu.edu</a>.</p>
+  <div class="wrap">
+    <p>Met me at a conference, or want to talk about evals? Email <a href="mailto:shwetanshu.singh@nyu.edu">shwetanshu.singh@nyu.edu</a>.</p>
+  </div>
 </footer>
-</main>
 </body>
 </html>
